@@ -1,0 +1,574 @@
+<!-- 
+  ============================================================
+  PORTFOLIO WEBSITE - AJAY SABARISH A
+  
+  PROJECT PURPOSE:
+  A professional portfolio website showcasing personal profile,
+  education, skills, projects, and achievements with tab-based
+  navigation and contact form functionality.
+  
+  MAIN FEATURES:
+  - Tab-based navigation (Profile, Education, Skills, etc.)
+  - Responsive design with sidebar
+  - Contact form modal
+  - Professional styling with turquoise color theme
+  ============================================================ 
+-->
+
+<!DOCTYPE html> <!-- Declares this is an HTML5 document -->
+<html lang="en"> <!-- Sets language to English -->
+<head>
+  <!-- META TAGS: Information about the webpage -->
+  <meta charset="UTF-8"> <!-- Character encoding: UTF-8 for all languages -->
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"> <!-- Makes page responsive on mobile devices -->
+  
+  <!-- PAGE TITLE: Appears in browser tab -->
+  <title>Ajay Sabarish A — Portfolio</title>
+  
+  <!-- LINK TO EXTERNAL CSS FILE: All styling rules are in styles.css -->
+  <link rel="stylesheet" href="styles.css">
+
+  <!-- INTERNAL CSS EXAMPLE: Added here to demonstrate a second CSS type while keeping the same output -->
+  <style>
+    .top-banner {
+      background: linear-gradient(135deg, #dff6fb, #eef9fb);
+      border-bottom: 4px solid #43bccf;
+    }
+
+    .banner-content {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 30px;
+    }
+
+    .nav-label {
+      letter-spacing: 1px;
+      text-transform: uppercase;
+    }
+  </style>
+</head>
+
+<body> <!-- Main content of the webpage starts here -->
+
+<!-- ============================================================
+     TOP BANNER SECTION
+     
+     PURPOSE: Displays the portfolio owner's name and tagline
+     at the top of every page, plus the Contact Me button
+     
+     LAYOUT: 
+     - Left side: Name + description
+     - Right side: Contact Me button
+     ============================================================ -->
+<div class="top-banner"> <!-- Full-width banner at top of page -->
+  <div class="banner-content"> <!-- Container for banner items (flexbox layout) -->
+    
+    <!-- LEFT SECTION: Name and Tagline -->
+    <div>
+      <!-- MAIN HEADING: Portfolio owner's full name -->
+      <h1>AJAY SABARISH A</h1>
+      
+      <!-- TAGLINE: Brief description of who you are and your interests -->
+      <p>Artificial Intelligence and Data Science student with strong interests in Machine Learning, Artificial Intelligence, and Web Development.</p>
+    </div>
+    
+    <!-- RIGHT SECTION: Contact Button -->
+    <!-- Button that opens the contact form modal when clicked -->
+    <!-- ID: Used by JavaScript to trigger the modal -->
+    <button id="contactMeBtn" class="contact-me-btn">Contact Me</button>
+  </div>
+</div>
+
+<!-- ============================================================
+     MAIN LAYOUT CONTAINER
+     
+     PURPOSE: Holds the sidebar and main content area
+     Uses Flexbox to position them side by side
+     ============================================================ -->
+<div class="layout"> <!-- Main flex container (sidebar + content) -->
+
+  <!-- ============================================================
+       LEFT SIDEBAR: NAVIGATION MENU
+       
+       PURPOSE: Left navigation panel with buttons to switch between
+       different portfolio sections (Profile, Education, Skills, etc.)
+       
+       HOW IT WORKS:
+       - Each button has a data-target attribute with a section ID
+       - When clicked, JavaScript shows that section and hides others
+       - Only one section is visible at a time (tab-based navigation)
+       ============================================================ -->
+  <aside class="sidebar"> <!-- Sidebar element (semantic HTML for side content) -->
+    
+    <!-- NAVIGATION LABEL: Shows "NAVIGATION" text -->
+    <p class="nav-label">Navigation</p>
+    
+    <!-- NAVIGATION BUTTONS LIST -->
+    <!-- Each button has data-target matching a section ID below -->
+    <ul class="nav-list"> <!-- Unordered list of navigation buttons -->
+      
+      <!-- Profile Button: Shows the profile summary section -->
+      <li><button class="nav-btn active" data-target="profile">Profile</button></li>
+      
+      <!-- Personal Details Button: Shows name, DOB, phone, location -->
+      <li><button class="nav-btn" data-target="personal">Personal Details</button></li>
+      
+      <!-- Education Button: Shows college and school details -->
+      <li><button class="nav-btn" data-target="education">Education</button></li>
+      
+      <!-- Skills Button: Shows programming, web, databases, tools -->
+      <li><button class="nav-btn" data-target="skills">Skills</button></li>
+      
+      <!-- Experience Button: Shows work experience and internships -->
+      <li><button class="nav-btn" data-target="experience">Experience</button></li>
+      
+      <!-- Projects Button: Shows all completed and ongoing projects -->
+      <li><button class="nav-btn" data-target="projects">Projects</button></li>
+      
+      <!-- Achievements Button: Shows awards and competitions won -->
+      <li><button class="nav-btn" data-target="achievements">Achievements</button></li>
+      
+      <!-- Languages Button: Shows languages spoken (Kannada, Tamil, English) -->
+      <li><button class="nav-btn" data-target="languages">Languages</button></li>
+      
+      <!-- Contact Button: Shows contact information and social links -->
+      <li><button class="nav-btn" data-target="contact">Contact</button></li>
+    </ul>
+    
+    <!-- SIDEBAR CONTACT INFORMATION -->
+    <!-- Quick contact details displayed at bottom of sidebar -->
+    <div class="sidebar-contact">
+      <!-- Phone number with icon -->
+      <p>📞 +91 8438318619</p>
+      
+      <!-- Email with clickable link -->
+      <!-- href="mailto:" makes it clickable to send email -->
+      <p>✉️ <a href="mailto:ajaysabarish0301@gmail.com" style="color: var(--sidebar-text); text-decoration: none;">ajaysabarish0301@gmail.com</a></p>
+    </div>
+  </aside>
+
+  <!-- ============================================================
+       MAIN CONTENT AREA
+       
+       PURPOSE: Container for all portfolio sections
+       Only one section is displayed at a time based on navigation
+       
+       SECTION STRUCTURE:
+       - Each section has a unique ID matching a nav button's data-target
+       - class="section active" = currently visible section
+       - class="section" (without active) = hidden sections
+       ============================================================ -->
+  <main class="content"> <!-- Main content container -->
+
+    <!-- ============================================================
+         SECTION 1: PROFILE SUMMARY
+         
+         ID: profile (matches data-target="profile" in nav button)
+         CLASS: section active = this is the first visible section when page loads
+         
+         CONTENT:
+         - Profile photo in a circle
+         - Bio/introduction paragraph
+         ============================================================ -->
+    <section id="profile" class="section active"> <!-- Profile section (first section shown) -->
+      <h2>Profile Summary</h2> <!-- Section heading -->
+      
+      <div class="card"> <!-- Card container for styling -->
+        
+        <!-- PROFILE PHOTO: Circular image on the right -->
+        <div class="summary-photo" id="photoBox">
+          <!-- Image source: profile.jpeg (must be in same folder as index.html) -->
+          <img src="profile.jpeg" alt="Ajay Sabarish A">
+        </div>
+        
+        <!-- BIOGRAPHY: Introduction paragraph about yourself -->
+        <p>I'm Ajay Sabarish A, a B.Tech Artificial Intelligence and Data Science student at KPR Institute of Engineering and Technology with a CGPA of 8.17. I'm passionate about AI, Machine Learning, and Web Development, with interests in NLP, Computer Vision, and Generative AI. I enjoy building practical, real-world solutions and continuously learning new technologies.
+</p>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         SECTION 2: PERSONAL DETAILS
+         
+         ID: personal
+         CONTENT: Table with personal information
+         - Name
+         - Gender
+         - Date of Birth
+         - Phone Number
+         - Location
+         ============================================================ -->
+    <section id="personal" class="section"> <!-- Personal Details section (hidden by default) -->
+      <h2>Personal Details</h2> <!-- Section heading -->
+      
+      <!-- TABLE: Displays personal information in rows -->
+      <table>
+        <!-- Each row has label on left, value on right -->
+        <tr><td class="label">Name</td><td>Ajay Sabarish A</td></tr>
+        <tr><td class="label">Gender</td><td>Male</td></tr>
+        <tr><td class="label">Date of Birth</td><td>03/01/2007</td></tr>
+        <tr><td class="label">Phone</td><td>+91 8438318619</td></tr>
+        <tr><td class="label">Location</td><td>Tamil Nadu, India</td></tr>
+      </table>
+    </section>
+
+    <!-- ============================================================
+         SECTION 3: EDUCATION
+         
+         ID: education
+         CONTENT: Table with educational background
+         - B.Tech degree information
+         - Higher Secondary education information
+         ============================================================ -->
+    <section id="education" class="section"> <!-- Education section (hidden by default) -->
+      <h2>Education</h2> <!-- Section heading -->
+      
+      <!-- TABLE: Displays education history -->
+      <table>
+        <!-- Table header row with 3 columns -->
+        <tr>
+          <th>Qualification</th>
+          <th>Institution</th>
+          <th>Details</th>
+        </tr>
+        
+        <!-- B.Tech row -->
+        <tr>
+          <td>B.Tech</td>
+          <td>KPR Institute of Engineering and Technology, Coimbatore</td>
+          <td>Artificial Intelligence &amp; Data Science — CGPA 8.17, Expected Graduation May 2028</td>
+        </tr>
+        
+        <!-- Higher Secondary row -->
+        <tr>
+          <td>Higher Secondary</td>
+          <td>Infant Jesus Matriculation Higher Secondary School, Tiruppur</td>
+          <td>Computer Science &amp; Mathematics — 85% (2022–2024)</td>
+        </tr>
+      </table>
+    </section>
+
+    <!-- ============================================================
+         SECTION 4: SKILLS
+         
+         ID: skills
+         CONTENT: Grid layout showing different skill categories
+         - Programming languages
+         - Web development technologies
+         - App development frameworks
+         - Databases
+         - Tools (BI, Data Visualization)
+         - Soft skills
+         ============================================================ -->
+    <section id="skills" class="section"> <!-- Skills section (hidden by default) -->
+      <h2>Skills</h2> <!-- Section heading -->
+      
+      <!-- SKILLS GRID: Multiple boxes arranged in a grid layout -->
+      <div class="skills-grid">
+        
+        <!-- SKILL BOX 1: Programming Languages -->
+        <div class="skill-box">
+          <h4>Programming</h4>
+          <ul><li>Python</li><li>Java</li><li>C</li></ul>
+        </div>
+        
+        <!-- SKILL BOX 2: Web Development -->
+        <div class="skill-box">
+          <h4>Web Development</h4>
+          <ul><li>HTML</li><li>CSS</li><li>JavaScript</li><li>FastAPI</li><li>TypeScript</li></ul>
+        </div>
+        
+        <!-- SKILL BOX 3: Mobile App Development -->
+        <div class="skill-box">
+          <h4>App Development</h4>
+          <ul><li>Flutter</li><li>React Native</li></ul>
+        </div>
+        
+        <!-- SKILL BOX 4: Database Technologies -->
+        <div class="skill-box">
+          <h4>Databases</h4>
+          <ul><li>MongoDB</li><li>MySQL</li></ul>
+        </div>
+        
+        <!-- SKILL BOX 5: Business Intelligence Tools -->
+        <div class="skill-box">
+          <h4>Tools</h4>
+          <ul><li>Tableau</li><li>Power BI</li></ul>
+        </div>
+        
+        <!-- SKILL BOX 6: Soft Skills -->
+        <div class="skill-box">
+          <h4>Soft Skills</h4>
+          <ul><li>Teamwork</li><li>Communication</li><li>Problem Solving</li><li>Adaptability</li><li>Time Management</li></ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         SECTION 5: EXPERIENCE
+         
+         ID: experience
+         CONTENT: Work experience and internships
+         - President of Business Club
+         - Member of student associations
+         - Full-Stack Web Development Intern
+         ============================================================ -->
+    <section id="experience" class="section"> <!-- Experience section (hidden by default) -->
+      <h2>Experience</h2> <!-- Section heading -->
+      
+      <!-- EXPERIENCE CARD 1: Club Leadership -->
+      <div class="card">
+        <p><strong>President — Business Club</strong></p>
+        <p>Leading club activities and coordinating events for the Business Club at KPR Institute of
+          Engineering and Technology.</p>
+      </div>
+      
+      <!-- EXPERIENCE CARD 2: Student Associations -->
+      <div class="card">
+        <p><strong>Member — SPARKS Student Association &amp; Ignitron (Branding Club)</strong></p>
+        <p>Actively participating in student association and branding-club activities alongside academics.</p>
+      </div>
+      
+      <!-- EXPERIENCE CARD 3: Web Development Internship -->
+      <div class="card">
+        <p><strong>Full-Stack Web Development Intern</strong></p>
+        <!-- Bullet points list of internship responsibilities -->
+        <ul class="list-plain">
+          <li>Developed responsive web pages using HTML, CSS, and JavaScript.</li>
+          <li>Integrated front-end applications with back-end APIs and databases.</li>
+          <li>Assisted in debugging, testing, code reviews, and deployment of project features.</li>
+          <li>Collaborated with team members to deliver real-world web development solutions.</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         SECTION 6: PROJECTS
+         
+         ID: projects
+         CONTENT: Portfolio of projects with descriptions and technologies
+         - Trust Shield App (In Development)
+         - Therapy Notes (Completed)
+         - Daily Habit Tracker (Completed)
+         - Customer Segmentation Model (Completed)
+         ============================================================ -->
+    <section id="projects" class="section"> <!-- Projects section (hidden by default) -->
+      <h2>Projects</h2> <!-- Section heading -->
+
+      <!-- PROJECT 1: Trust Shield App -->
+      <div class="card">
+        <!-- Status tag: Shows project status (In Development/Completed) -->
+        <span class="tag progress">In Development</span>
+        <h3>Trust Shield App</h3>
+        <p>An all-in-one real-time security application that identifies phishing links, voice scams, and
+          deepfake content across multiple channels, using a layered detection framework that combines
+          heuristic URL analysis, machine learning for content and audio verification, and deepfake
+          recognition.</p>
+        <!-- Technologies used in this project -->
+        <div class="stack">
+          <span>React.js</span><span>Node.js</span><span>Firebase</span><span>Python</span><span>TensorFlow</span>
+        </div>
+      </div>
+
+      <!-- PROJECT 2: Therapy Notes -->
+      <div class="card">
+        <span class="tag">Completed</span>
+        <h3>Therapy Notes</h3>
+        <p>A web app for creating and maintaining detailed documentation of therapy sessions, recording
+          accurate clinical notes to help therapists track patient progress and treatment effectiveness,
+          while keeping patient records confidential and secure.</p>
+        <div class="stack">
+          <span>TypeScript</span><span>React.js</span><span>Node.js / Express.js</span><span>MongoDB</span>
+        </div>
+      </div>
+
+      <!-- PROJECT 3: Daily Habit Tracker -->
+      <div class="card">
+        <span class="tag">Completed</span>
+        <h3>Daily Habit Tracker</h3>
+        <p>A web application that helps users build consistent routines by adding daily habits (like
+          exercise, reading, and coding), marking them complete each day, and tracking progress over time
+          through a simple, user-friendly interface.</p>
+        <div class="stack">
+          <span>TypeScript</span><span>HTML</span><span>CSS</span><span>Node.js / Express.js</span><span>MongoDB</span>
+        </div>
+      </div>
+
+      <!-- PROJECT 4: Customer Segmentation -->
+      <div class="card">
+        <span class="tag">Completed</span>
+        <h3>Customer Segmentation Prediction Model</h3>
+        <p>A Decision Tree machine learning model built to predict and segment customers based on their data.</p>
+        <div class="stack">
+          <span>Python</span><span>Pandas</span><span>NumPy</span><span>Scikit-Learn</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         SECTION 7: ACHIEVEMENTS
+         
+         ID: achievements
+         CONTENT: Awards and recognitions
+         - Hackathon prizes
+         - Technical fest awards
+         - Club memberships
+         ============================================================ -->
+    <section id="achievements" class="section"> <!-- Achievements section (hidden by default) -->
+      <h2>Achievements</h2> <!-- Section heading -->
+      
+      <!-- ACHIEVEMENTS TABLE -->
+      <table>
+        <!-- Table header with 3 columns: Position, Event, Date -->
+        <tr><th>Position</th><th>Event</th><th>Date</th></tr>
+        
+        <!-- Achievement rows: Each shows achievement, event name, and date -->
+        <tr><td>1st Prize</td><td>National Level InterCollegiate Technical Fest 'Nexra 25' — KPRCAS Institution</td><td>Feb 2025</td></tr>
+        <tr><td>5th Place</td><td>National Level Hackathon 'U &amp; ME' — Coimbatore Institute of Technology</td><td>Aug 2025</td></tr>
+        <tr><td>3rd Prize</td><td>National Level Hackathon 'Dev Spark' — KPR Institute of Technology</td><td>Sept 2025</td></tr>
+        <tr><td>1st Prize</td><td>Vibe Coding 'TECHNOKREATICON 3.0' — PPG Institute of Technology</td><td>Oct 2025</td></tr>
+        <tr><td>Finalist</td><td>Hack Sprint 2.0 — Karpagam Academy of Higher Education</td><td>Jan 2026</td></tr>
+        <tr><td>Top 10</td><td>National Level THREX Hackathon — SRM University</td><td>Feb 2025</td></tr>
+        <tr><td>2nd Prize</td><td>National Level InterCollegiate Technical Fest EUPHORIA'26 — PSGCAS Institution</td><td>Feb 2026</td></tr>
+      </table>
+
+      <!-- CLUBS AND ASSOCIATIONS HEADING -->
+      <h2>Clubs &amp; Associations</h2>
+      
+      <!-- LIST OF CLUBS AND ASSOCIATIONS -->
+      <ul class="list-plain">
+        <li>SPARKS Student Association</li>
+        <li>Ignitron (Branding Club)</li>
+        <li>President (Business Club)</li>
+      </ul>
+    </section>
+
+    <!-- ============================================================
+         SECTION 8: LANGUAGES
+         
+         ID: languages
+         CONTENT: Languages spoken
+         - Kannada (Native)
+         - Tamil (Fluent)
+         - English (Professional)
+         ============================================================ -->
+    <section id="languages" class="section"> <!-- Languages section (hidden by default) -->
+      <h2>Languages</h2> <!-- Section heading -->
+      
+      <!-- LANGUAGES GRID: Shows languages in boxes -->
+      <div class="skills-grid">
+        <!-- Language Box 1: Kannada -->
+        <div class="skill-box"><h4>Kannada</h4><p>Native</p></div>
+        
+        <!-- Language Box 2: Tamil -->
+        <div class="skill-box"><h4>Tamil</h4><p>Fluent</p></div>
+        
+        <!-- Language Box 3: English -->
+        <div class="skill-box"><h4>English</h4><p>Professional</p></div>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         SECTION 9: CONTACT
+         
+         ID: contact
+         CONTENT: Contact information and social media links
+         - Phone number
+         - Email address (clickable link)
+         - LinkedIn profile link
+         - GitHub profile link
+         - CodeChef profile link
+         ============================================================ -->
+    <section id="contact" class="section"> <!-- Contact section (hidden by default) -->
+      <h2>Contact</h2> <!-- Section heading -->
+      
+      <!-- CONTACT CARD: Contains all contact information -->
+      <div class="card">
+        <!-- Phone: Static text (not clickable in this version) -->
+        <p>📞 Phone: +91 8438318619</p>
+        
+        <!-- Email: Clickable link that opens email client -->
+        <p>✉️ Email: <a href="mailto:ajaysabarish0301@gmail.com" style="color: var(--accent); text-decoration: none; font-weight: 500;">ajaysabarish0301@gmail.com</a></p>
+        
+        <!-- LinkedIn: Link opens LinkedIn profile in new tab -->
+        <p>💼 LinkedIn: <a href="https://www.linkedin.com/in/ajay-sabarish-a-053b63371?utm_source=share&utm_campaign=share_via&utm_content=profile&utm_medium=android_app" target="_blank" style="color: var(--accent); text-decoration: none; font-weight: 500;">Ajay Sabarish A</a></p>
+        
+        <!-- GitHub: Link opens GitHub profile in new tab -->
+        <p>🐙 GitHub: <a href="https://github.com/Ajay-0301" target="_blank" style="color: var(--accent); text-decoration: none; font-weight: 500;">Ajay-0301</a></p>
+        
+        <!-- CodeChef: Link opens CodeChef profile in new tab -->
+        <p>🏆 CodeChef: <a href="https://www.codechef.com/users/kpr24ad007" target="_blank" style="color: var(--accent); text-decoration: none; font-weight: 500;">kpr24ad007</a></p>
+      </div>
+    </section>
+
+  </main>
+</div>
+
+<!-- ============================================================
+     CONTACT MODAL FORM
+     
+     PURPOSE: Pop-up form that appears when "Contact Me" button
+     is clicked. Allows visitors to enter their contact info
+     and reason for contacting.
+     
+     HOW IT WORKS:
+     - Hidden by default (display: none in CSS)
+     - JavaScript adds class="show" when Contact Me button clicked
+     - Form data is sent to email when submitted
+     ============================================================ -->
+<div id="contactModal" class="modal"> <!-- Contact modal (hidden by default) -->
+  
+  <!-- MODAL CONTENT: The actual form inside the modal -->
+  <div class="modal-content">
+    
+    <!-- CLOSE BUTTON: X button to close modal without submitting -->
+    <span class="close-modal">&times;</span> <!-- & times; = × symbol -->
+    
+    <!-- MODAL HEADING -->
+    <h3>Get In Touch</h3>
+    
+    <!-- CONTACT FORM -->
+    <!-- When submitted, sends email with form data to your email address -->
+    <form id="contactForm">
+      
+      <!-- FORM FIELD 1: Name -->
+      <!-- required = field must be filled before submission -->
+      <div class="form-group">
+        <label for="contactName">Your Name *</label> <!-- Label for input -->
+        <input type="text" id="contactName" name="name" required> <!-- Text input field -->
+      </div>
+      
+      <!-- FORM FIELD 2: Phone Number -->
+      <div class="form-group">
+        <label for="contactPhone">Contact Number *</label>
+        <input type="tel" id="contactPhone" name="phone" required> <!-- Telephone input -->
+      </div>
+      
+      <!-- FORM FIELD 3: Reason for Contact -->
+      <div class="form-group">
+        <label for="contactReason">Reason for Contact *</label>
+        <!-- Textarea allows multi-line text input -->
+        <!-- placeholder = hint text shown inside the field -->
+        <textarea id="contactReason" name="reason" rows="4" placeholder="Tell me why you'd like to connect..." required></textarea>
+      </div>
+      
+      <!-- SUBMIT BUTTON: Sends the form -->
+      <button type="submit" class="submit-btn">Send Message</button>
+    </form>
+  </div>
+</div>
+
+<!-- ============================================================
+     JAVASCRIPT SCRIPT
+     
+     PURPOSE: Links to external JavaScript file that handles:
+     - Tab navigation (showing/hiding sections)
+     - Contact form modal functionality
+     - Form submission and email integration
+     ============================================================ -->
+<!-- Load external JavaScript file that contains all logic -->
+<script src="script.js"></script>
+
+</body> <!-- End of body -->
+</html> <!-- End of HTML document -->

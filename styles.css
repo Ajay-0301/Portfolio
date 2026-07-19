@@ -1,0 +1,1044 @@
+/* 
+  ============================================================
+  PORTFOLIO WEBSITE - CSS STYLING
+  
+  PURPOSE: All visual styling for the portfolio website
+  - Colors, fonts, layouts
+  - Responsive design (mobile, tablet, desktop)
+  - Animations and transitions
+  
+  ORGANIZATION:
+  1. Reset & Base Setup
+  2. Color Theme (CSS Variables)
+  3. Page Layout
+  4. Top Banner
+  5. Sidebar Navigation
+  6. Main Content Area
+  7. Sections & Cards
+  8. Tables & Lists
+  9. Forms & Modal
+  10. Responsive Design
+  ============================================================
+*/
+
+/* ===========================================================
+   1. RESET & BASE SETUP
+   
+   WHY?: Remove default browser spacing/styling that
+   varies between browsers. This ensures consistent
+   appearance across all browsers.
+   
+   box-sizing: border-box = width/height includes
+   padding and borders, making calculations easier
+   =========================================================== */
+
+* {
+  /* Remove all default margins (spacing) */
+  margin: 0;
+  /* Remove all default padding (internal spacing) */
+  padding: 0;
+  /* Include padding/border in width/height calculations */
+  box-sizing: border-box;
+}
+
+/* ===========================================================
+   2. COLOR THEME (CSS VARIABLES)
+   
+   PURPOSE: Define all colors in one place so the entire
+   color scheme can be changed easily
+   
+   VARIABLES: --name: value; (use as: color: var(--name))
+   =========================================================== */
+
+:root {
+  /* Sidebar background color: Turquoise */
+  --sidebar-bg: #2bafb6;
+  /* Text color in sidebar: Light/white */
+  --sidebar-text: #f8ffff;
+  /* Main accent/highlight color: Bright turquoise */
+  --accent: #43bccf;
+  /* Accent light version: Pale aqua for backgrounds */
+  --accent-light: #dff6fb;
+  /* Highlight color: Softer turquoise */
+  --highlight: #8ad8e5;
+  /* Page background: Very light aqua/gray */
+  --page-bg: #f6fbfb;
+  /* Main text color: Dark teal */
+  --text-dark: #1f4f59;
+  /* Muted text: Gray-blue for secondary text */
+  --text-muted: #677a84;
+  /* Border lines: Light blue-gray */
+  --border-color: #d2e6e9;
+}
+
+/* ===========================================================
+   3. HTML & BODY SETUP
+   
+   PURPOSE: Set up base styling for entire page
+   - Full height ensures layout fills viewport
+   - Font and colors are inherited by child elements
+   =========================================================== */
+
+html, body {
+  /* Fill entire browser window height */
+  height: 100%;
+}
+
+body {
+  /* Font family: Use Segoe UI if available, fall back to Arial/sans-serif */
+  font-family: 'Segoe UI', Arial, sans-serif;
+  /* Background color of page */
+  background: var(--page-bg);
+  /* Default text color */
+  color: var(--text-dark);
+  /* Line height: Space between lines of text (1.5 = 150% of font size) */
+  line-height: 1.5;
+}
+
+html {
+  /* Smooth scrolling animation when using scroll links */
+  scroll-behavior: smooth;
+}
+
+/* ===========================================================
+   4. TOP BANNER SECTION
+   
+   PURPOSE: Full-width header with name, tagline, and
+   Contact Me button at top of every page
+   =========================================================== */
+
+.top-banner {
+  /* Full width of viewport */
+  width: 100%;
+  /* Background gradient: Light aqua to lighter aqua */
+  background: linear-gradient(135deg, var(--accent-light), #eef9fb);
+  /* Bottom border: Turquoise line separating banner from content */
+  border-bottom: 4px solid var(--accent);
+  /* Internal spacing */
+  padding: 32px 50px;
+}
+
+/* BANNER CONTENT: Container for name/tagline and button */
+.banner-content {
+  /* Flexbox layout: Items placed horizontally */
+  display: flex;
+  /* Space items apart (name on left, button on right) */
+  justify-content: space-between;
+  /* Vertically center items */
+  align-items: center;
+  /* Space between items */
+  gap: 30px;
+}
+
+/* HEADING: Portfolio owner's name */
+.top-banner h1 {
+  /* Font size in pixels */
+  font-size: 30px;
+  /* Text color: Dark teal */
+  color: var(--text-dark);
+  /* Space below heading */
+  margin-bottom: 6px;
+}
+
+/* TAGLINE: Brief description under name */
+.top-banner p {
+  /* Text color: Muted gray-blue */
+  color: var(--text-muted);
+  /* Font size */
+  font-size: 15px;
+  /* Maximum width so text doesn't stretch too far */
+  max-width: 700px;
+}
+
+/* ===========================================================
+   5. CONTACT ME BUTTON (in banner)
+   
+   PURPOSE: Button that opens contact form modal
+   =========================================================== */
+
+.contact-me-btn {
+  /* Padding: internal spacing around text */
+  /* Top/Bottom: 8px, Left/Right: 18px */
+  padding: 8px 18px;
+  /* Background color: Light blue */
+  background: #b0e0e6;
+  /* Text color: Dark teal */
+  color: #1f4f59;
+  /* No border around button */
+  border: none;
+  /* Rounded corners (20px = pill shape) */
+  border-radius: 20px;
+  /* Font size */
+  font-size: 13px;
+  /* Font weight: Make text bold (600 = semi-bold) */
+  font-weight: 600;
+  /* Cursor changes to pointer on hover */
+  cursor: pointer;
+  /* Animations: transitions take 0.3 seconds */
+  transition: all 0.3s ease;
+  /* Prevent text wrapping to multiple lines */
+  white-space: nowrap;
+  /* Shadow under button for depth */
+  box-shadow: 0 3px 10px rgba(43, 175, 182, 0.2);
+  /* Space between letters */
+  letter-spacing: 0.5px;
+}
+
+/* BUTTON HOVER STATE: When mouse hovers over button */
+.contact-me-btn:hover {
+  /* Change background to darker blue on hover */
+  background: #8ad8e5;
+  /* Move button up 2 pixels for lift effect */
+  transform: translateY(-2px);
+  /* Stronger shadow on hover */
+  box-shadow: 0 5px 15px rgba(43, 175, 182, 0.3);
+}
+
+/* ===========================================================
+   6. PAGE LAYOUT: Main flex container
+   
+   PURPOSE: Two-column layout
+   - Left: Sticky sidebar with navigation
+   - Right: Main content that scrolls
+   =========================================================== */
+
+.layout {
+  /* Flexbox: Arrange children horizontally */
+  display: flex;
+  /* Minimum height fills remaining viewport space */
+  min-height: calc(100vh - 130px);
+  /* 100vh = full viewport height, -130px = height of top banner */
+  /* Stretch items to fill available height */
+  align-items: stretch;
+}
+
+/* ===========================================================
+   7. SIDEBAR NAVIGATION
+   
+   PURPOSE: Left navigation panel with buttons
+   - Sticky: stays visible when scrolling
+   - Fixed width: 250px
+   =========================================================== */
+
+.sidebar {
+  /* Fixed width: Always 250 pixels wide */
+  width: 250px;
+  /* Gradient background: Dark to darker turquoise */
+  background: linear-gradient(180deg, #2ba9b0, #1f7e86);
+  /* Text color in sidebar: Light/white */
+  color: var(--sidebar-text);
+  /* Internal padding: space inside sidebar */
+  padding: 30px 20px;
+  /* Prevent sidebar from shrinking */
+  flex-shrink: 0;
+  /* Sticky positioning: stays at top when scrolling */
+  position: sticky;
+  /* Distance from top when sticky */
+  top: 0;
+  /* Stretch to fill available height */
+  align-self: stretch;
+  /* Minimum height to match content area */
+  min-height: calc(100vh - 130px);
+}
+
+/* NAVIGATION LABEL: "NAVIGATION" text */
+.nav-label {
+  /* Small font size for label */
+  font-size: 12px;
+  /* Space between letters */
+  letter-spacing: 1px;
+  /* Use highlight color (turquoise) */
+  color: var(--highlight);
+  /* Uppercase text */
+  text-transform: uppercase;
+  /* Space below label */
+  margin-bottom: 12px;
+  /* Bold text */
+  font-weight: bold;
+}
+
+/* NAVIGATION BUTTON LIST */
+.nav-list {
+  /* Remove default bullet points from list */
+  list-style: none;
+}
+
+/* LIST ITEMS: Each navigation button */
+.nav-list li {
+  /* Space between list items */
+  margin-bottom: 4px;
+}
+
+/* NAVIGATION BUTTONS */
+.nav-list button {
+  /* Fill entire width of sidebar */
+  width: 100%;
+  /* Align text to the left */
+  text-align: left;
+  /* No background color initially */
+  background: none;
+  /* No border */
+  border: none;
+  /* Text color: Light/white */
+  color: var(--sidebar-text);
+  /* Internal padding around text */
+  padding: 10px 14px;
+  /* Font size */
+  font-size: 15px;
+  /* Rounded corners */
+  border-radius: 6px;
+  /* Pointer cursor on hover */
+  cursor: pointer;
+  /* Background transitions smoothly (0.2 seconds) */
+  transition: background 0.2s ease;
+}
+
+/* BUTTON HOVER STATE */
+.nav-list button:hover {
+  /* Semi-transparent white background on hover */
+  background: rgba(255, 255, 255, 0.24);
+}
+
+/* ACTIVE BUTTON STATE: Currently selected button */
+.nav-list button.active {
+  /* Bright background: Highlight color */
+  background: rgba(67, 188, 207, 0.95);
+  /* Make text bold when active */
+  font-weight: 600;
+}
+
+/* SIDEBAR CONTACT INFORMATION */
+.sidebar-contact {
+  /* Space from top */
+  margin-top: 40px;
+  /* Padding for spacing */
+  padding-top: 20px;
+  /* Border on top */
+  border-top: 1px solid rgba(255, 255, 255, 0.3);
+}
+
+/* Contact text inside sidebar */
+.sidebar-contact p {
+  /* Font size */
+  font-size: 13px;
+  /* Space below each contact line */
+  margin-bottom: 8px;
+}
+
+/* ===========================================================
+   8. MAIN CONTENT AREA
+   
+   PURPOSE: Right side content that changes based on
+   navigation clicks
+   =========================================================== */
+
+.content {
+  /* Flex: Take remaining width after sidebar */
+  flex: 1;
+  /* Internal padding: Space around content */
+  padding: 40px 50px;
+  /* Background color: Light white with slight transparency */
+  background: rgba(255, 255, 255, 0.97);
+  /* Fill full available width */
+  width: 100%;
+}
+
+/* ===========================================================
+   9. SECTIONS: Content sections (Profile, Education, etc.)
+   
+   PURPOSE: Each section appears/hides based on navigation
+   =========================================================== */
+
+/* SECTION ELEMENT: All content sections */
+.section {
+  /* Hidden by default */
+  display: none;
+  /* Fade-in animation when shown (0.25 seconds) */
+  animation: fadeIn 0.25s ease;
+}
+
+/* ACTIVE SECTION: Currently visible section */
+.section.active {
+  /* Show the section */
+  display: block;
+}
+
+/* FADE-IN ANIMATION: Smooth appearance effect */
+@keyframes fadeIn {
+  /* Start: invisible, moved down 6px */
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  /* End: visible, at normal position */
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* SECTION HEADING (h2) */
+.section h2 {
+  /* Font size */
+  font-size: 24px;
+  /* Color: Dark teal */
+  color: var(--text-dark);
+  /* Space below heading */
+  margin-bottom: 20px;
+  /* Border bottom: Turquoise line under heading */
+  border-bottom: 3px solid var(--accent);
+  /* Padding below border */
+  padding-bottom: 10px;
+  /* Font weight: Bold */
+  font-weight: 700;
+}
+
+/* ===========================================================
+   10. CARDS: Content containers with rounded corners
+   
+   PURPOSE: Box styling for content blocks
+   =========================================================== */
+
+.card {
+  /* Background color: Light white */
+  background: rgba(244, 252, 253, 0.96);
+  /* Border radius: Rounded corners (20px = very rounded) */
+  border-radius: 20px;
+  /* Internal padding: Space inside card */
+  padding: 25px 30px;
+  /* Space below each card */
+  margin-bottom: 20px;
+  /* Shadow under card for depth */
+  box-shadow: 0 22px 48px rgba(45, 119, 130, 0.08);
+  /* Border: Subtle light blue line */
+  border: 1px solid var(--accent-light);
+}
+
+/* TEXT INSIDE CARDS */
+.card p {
+  /* Font size */
+  font-size: 15px;
+  /* Line height: Space between lines */
+  line-height: 1.6;
+  /* Color: Teal text */
+  color: #2d7782;
+  /* Space below paragraph */
+  margin-bottom: 12px;
+}
+
+/* LAST PARAGRAPH IN CARD: Remove bottom margin */
+.card p:last-child {
+  /* No space below */
+  margin-bottom: 0;
+}
+
+/* BOLD TEXT INSIDE CARDS: Titles/headings */
+.card strong {
+  /* Bold font weight */
+  font-weight: 700;
+  /* Color: Darker teal */
+  color: var(--text-dark);
+}
+
+/* CARD HEADINGS (h3, h4) */
+.card h3, .card h4 {
+  /* Space below heading */
+  margin-bottom: 10px;
+  /* Font weight: Bold */
+  font-weight: 700;
+  /* Text color */
+  color: var(--text-dark);
+}
+
+/* ===========================================================
+   11. PROFILE PHOTO
+   
+   PURPOSE: Circular profile image styling
+   =========================================================== */
+
+.summary-photo {
+  /* Float: Position image to the right of text */
+  float: right;
+  /* Fixed size: 110x110 pixels */
+  width: 110px;
+  height: 110px;
+  /* Make it circular (50% = perfect circle) */
+  border-radius: 50%;
+  /* Background: Bright turquoise (shows if image doesn't load) */
+  background: var(--accent);
+  /* Flexbox: Center image inside circle */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  /* Text alignment */
+  text-align: center;
+  /* Font size for placeholder text */
+  font-size: 12px;
+  /* Text color */
+  color: #fff;
+  /* Border: Turquoise outline around circle */
+  border: 3px solid var(--highlight);
+  /* Hide overflow: Crop image to circle shape */
+  overflow: hidden;
+  /* Space: Right margin (space to text on left) and bottom margin */
+  margin: 0 0 12px 18px;
+}
+
+/* PROFILE IMAGE INSIDE CIRCLE */
+.summary-photo img {
+  /* Fill entire width */
+  width: 100%;
+  /* Fill entire height */
+  height: 100%;
+  /* object-fit: cover = crop image to fit without distortion */
+  object-fit: cover;
+  /* object-position: Position image vertically (top = shows top of image) */
+  object-position: center top;
+}
+
+/* ===========================================================
+   12. SKILLS GRID
+   
+   PURPOSE: Multi-column layout for skill boxes
+   =========================================================== */
+
+.skills-grid {
+  /* CSS Grid layout */
+  display: grid;
+  /* Number of columns: 2 on desktop */
+  grid-template-columns: repeat(2, 1fr);
+  /* Space between grid items (both rows and columns) */
+  gap: 20px;
+  /* Space below grid */
+  margin-bottom: 20px;
+}
+
+/* SKILL BOX: Each skill category */
+.skill-box {
+  /* Background color */
+  background: rgba(255, 255, 255, 0.98);
+  /* Padding: Internal spacing */
+  padding: 20px;
+  /* Rounded corners */
+  border-radius: 12px;
+  /* Border: Light line around box */
+  border: 1px solid var(--border-color);
+  /* Shadow */
+  box-shadow: 0 8px 16px rgba(43, 175, 182, 0.08);
+  /* Smooth transition on hover */
+  transition: all 0.3s ease;
+}
+
+/* SKILL BOX HOVER STATE */
+.skill-box:hover {
+  /* Lift the box up */
+  transform: translateY(-5px);
+  /* Stronger shadow */
+  box-shadow: 0 15px 30px rgba(43, 175, 182, 0.15);
+}
+
+/* SKILL BOX HEADING (h4) */
+.skill-box h4 {
+  /* Font size */
+  font-size: 16px;
+  /* Color: Turquoise */
+  color: var(--accent);
+  /* Space below */
+  margin-bottom: 12px;
+  /* Font weight: Bold */
+  font-weight: 700;
+}
+
+/* LIST INSIDE SKILL BOX */
+.skill-box ul {
+  /* Remove default bullet list styling */
+  list-style: disc;
+  /* Indent list items */
+  margin-left: 20px;
+  /* Space above list */
+  margin-top: 8px;
+}
+
+/* LIST ITEMS */
+.skill-box li {
+  /* Font size */
+  font-size: 14px;
+  /* Color: Gray text */
+  color: var(--text-muted);
+  /* Space below each item */
+  margin-bottom: 6px;
+}
+
+/* PARAGRAPH INSIDE SKILL BOX */
+.skill-box p {
+  /* Font size */
+  font-size: 14px;
+  /* Color: Muted gray */
+  color: var(--text-muted);
+  /* No margin bottom (last element) */
+  margin: 0;
+}
+
+/* ===========================================================
+   13. TAGS: Status indicators (In Development, Completed)
+   =========================================================== */
+
+.tag {
+  /* Display inline (not full width) */
+  display: inline-block;
+  /* Background color: Default gray */
+  background: #e0e0e0;
+  /* Text color */
+  color: #333;
+  /* Padding: Spacing around text */
+  padding: 4px 12px;
+  /* Rounded corners */
+  border-radius: 20px;
+  /* Font size: Small */
+  font-size: 12px;
+  /* Font weight: Bold */
+  font-weight: 600;
+  /* Margin: Space below */
+  margin-right: 6px;
+  margin-bottom: 12px;
+}
+
+/* PROGRESS TAG: In Development status */
+.tag.progress {
+  /* Background: Yellow/orange */
+  background: var(--highlight);
+  /* Text color: Dark */
+  color: #1f4f59;
+}
+
+/* ===========================================================
+   14. TABLES
+   
+   PURPOSE: Style for table elements (Education, Achievements)
+   =========================================================== */
+
+table {
+  /* Full width */
+  width: 100%;
+  /* Collapse borders (no double lines) */
+  border-collapse: collapse;
+  /* Space below table */
+  margin-bottom: 25px;
+}
+
+/* TABLE DATA CELLS & HEADERS */
+table td, table th {
+  /* Internal padding */
+  padding: 12px 14px;
+  /* Text alignment */
+  text-align: left;
+  /* Border bottom: Line below each row */
+  border-bottom: 1px solid var(--border-color);
+}
+
+/* TABLE HEADERS */
+table th {
+  /* Background color: Light blue */
+  background: rgba(215, 235, 241, 0.7);
+  /* Text color: Dark */
+  color: var(--text-dark);
+  /* Font weight: Bold */
+  font-weight: 700;
+  /* Font size */
+  font-size: 14px;
+}
+
+/* TABLE DATA CELLS */
+table td {
+  /* Text color: Teal */
+  color: #2d7782;
+  /* Font size */
+  font-size: 14px;
+}
+
+/* LABEL CELLS: Left column labels */
+.label {
+  /* Font weight: Bold */
+  font-weight: 600;
+  /* Color: Darker text */
+  color: var(--text-dark);
+  /* Minimum width so labels align nicely */
+  min-width: 150px;
+}
+
+/* ===========================================================
+   15. LISTS
+   
+   PURPOSE: Styling for plain text lists
+   =========================================================== */
+
+.list-plain {
+  /* Show bullet points */
+  list-style: disc;
+  /* Indent list from left */
+  margin-left: 20px;
+  /* Space above list */
+  margin-top: 8px;
+  /* Font size */
+  font-size: 14px;
+}
+
+/* LIST ITEMS */
+.list-plain li {
+  /* Space below each item */
+  margin-bottom: 4px;
+  /* Text color */
+  color: #2d7782;
+}
+
+/* ===========================================================
+   16. TECHNOLOGY STACK: Tags for project technologies
+   =========================================================== */
+
+.stack {
+  /* Display: Items flow horizontally */
+  display: block;
+  /* Space above */
+  margin-top: 12px;
+}
+
+/* TECHNOLOGY TAGS */
+.stack span {
+  /* Display: Inline (side by side) */
+  display: inline-block;
+  /* Background: White */
+  background: #fff;
+  /* Border: Light gray line */
+  border: 1px solid var(--border-color);
+  /* Font size: Small */
+  font-size: 12px;
+  /* Padding */
+  padding: 3px 9px;
+  /* Rounded corners */
+  border-radius: 6px;
+  /* Space to right */
+  margin-right: 6px;
+  /* Space below */
+  margin-top: 6px;
+}
+
+/* ===========================================================
+   17. FORMS & MODALS
+   
+   PURPOSE: Contact form styling
+   =========================================================== */
+
+/* MODAL: Overlay dialog box */
+.modal {
+  /* Hidden by default */
+  display: none;
+  /* Fixed positioning: Stays on screen when scrolling */
+  position: fixed;
+  /* Layer on top (1000 = very high) */
+  z-index: 1000;
+  /* Cover entire screen */
+  left: 0;
+  top: 0;
+  width: 100%;
+  height: 100%;
+  /* Background: Semi-transparent black overlay */
+  background-color: rgba(0, 0, 0, 0.6);
+  /* Fade-in animation */
+  animation: fadeIn 0.3s ease;
+  /* Flexbox: Center items */
+  justify-content: center;
+  align-items: center;
+}
+
+/* MODAL SHOWN STATE: When form opens */
+.modal.show {
+  /* Show the modal */
+  display: flex !important;
+}
+
+/* MODAL CONTENT: The form box inside modal */
+.modal-content {
+  /* Background: White */
+  background-color: white;
+  /* Padding: Space inside */
+  padding: 50px;
+  /* Rounded corners */
+  border-radius: 20px;
+  /* Shadow for depth */
+  box-shadow: 0 20px 60px rgba(45, 119, 130, 0.25);
+  /* Maximum width */
+  max-width: 550px;
+  /* Responsive width */
+  width: 90%;
+  /* Relative positioning for close button */
+  position: relative;
+  /* Animation */
+  animation: slideUp 0.4s ease;
+  /* Border top: Turquoise line */
+  border-top: 6px solid var(--accent);
+}
+
+/* SLIDE-UP ANIMATION */
+@keyframes slideUp {
+  /* Start: Below and invisible */
+  from {
+    transform: translateY(50px);
+    opacity: 0;
+  }
+  /* End: At position and visible */
+  to {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+
+/* CLOSE BUTTON: X to close modal */
+.close-modal {
+  /* Absolute positioning: Top right corner */
+  position: absolute;
+  right: 25px;
+  top: 20px;
+  /* Large font for visibility */
+  font-size: 32px;
+  /* Bold text */
+  font-weight: bold;
+  /* Color: Gray initially */
+  color: var(--text-muted);
+  /* Pointer cursor */
+  cursor: pointer;
+  /* Smooth color transition */
+  transition: all 0.3s ease;
+  /* No background */
+  background: none;
+  /* No border */
+  border: none;
+  /* No padding */
+  padding: 0;
+}
+
+/* CLOSE BUTTON HOVER */
+.close-modal:hover {
+  /* Change color to turquoise */
+  color: var(--accent);
+}
+
+/* MODAL HEADING: "Get In Touch" */
+.modal-content h3 {
+  /* Color: Dark text */
+  color: var(--text-dark);
+  /* Space below */
+  margin-bottom: 30px;
+  /* Font size: Large */
+  font-size: 28px;
+  /* Center alignment */
+  text-align: center;
+  /* Gradient text effect */
+  background: linear-gradient(135deg, #2bafb6, #43bccf);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  /* Font weight: Bold */
+  font-weight: 800;
+  /* Letter spacing */
+  letter-spacing: 0.5px;
+}
+
+/* ===========================================================
+   18. FORM ELEMENTS
+   =========================================================== */
+
+/* FORM GROUP: Each form field */
+.form-group {
+  /* Space below each group */
+  margin-bottom: 20px;
+}
+
+/* FORM LABEL */
+.form-group label {
+  /* Block: Takes full width */
+  display: block;
+  /* Space below label */
+  margin-bottom: 10px;
+  /* Text color: Dark */
+  color: var(--text-dark);
+  /* Font weight: Bold */
+  font-weight: 700;
+  /* Font size */
+  font-size: 15px;
+  /* Letter spacing */
+  letter-spacing: 0.3px;
+}
+
+/* FORM INPUTS & TEXTAREA */
+.form-group input,
+.form-group textarea {
+  /* Full width */
+  width: 100%;
+  /* Internal padding */
+  padding: 14px;
+  /* Border: Light blue */
+  border: 2px solid var(--border-color);
+  /* Rounded corners */
+  border-radius: 10px;
+  /* Font size */
+  font-size: 15px;
+  /* Use same font as rest of page */
+  font-family: inherit;
+  /* Text color */
+  color: var(--text-dark);
+  /* Smooth transitions */
+  transition: all 0.3s ease;
+  /* Box sizing: Include padding in width */
+  box-sizing: border-box;
+  /* Background: Light blue */
+  background: #fafbfc;
+}
+
+/* INPUT PLACEHOLDER TEXT */
+.form-group input::placeholder,
+.form-group textarea::placeholder {
+  /* Color: Light gray */
+  color: #9db4c0;
+  /* Style: Italic */
+  font-style: italic;
+}
+
+/* FORM INPUTS FOCUSED (when clicked) */
+.form-group input:focus,
+.form-group textarea:focus {
+  /* Remove default focus outline */
+  outline: none;
+  /* Border: Turquoise */
+  border-color: var(--accent);
+  /* Background: White */
+  background: white;
+  /* Glow effect: Light turquoise shadow */
+  box-shadow: 0 0 0 4px rgba(67, 188, 207, 0.15);
+  /* Slight scale up effect */
+  transform: scale(1.01);
+}
+
+/* TEXTAREA: Multi-line text input */
+.form-group textarea {
+  /* Allow resizing */
+  resize: vertical;
+  /* Minimum height */
+  min-height: 120px;
+}
+
+/* SUBMIT BUTTON */
+.submit-btn {
+  /* Full width */
+  width: 100%;
+  /* Padding: Internal spacing */
+  padding: 15px;
+  /* Gradient background: Turquoise colors */
+  background: linear-gradient(135deg, #2bafb6, #43bccf);
+  /* Text color: White */
+  color: white;
+  /* No border */
+  border: none;
+  /* Rounded corners */
+  border-radius: 10px;
+  /* Font size */
+  font-size: 16px;
+  /* Font weight: Bold */
+  font-weight: 800;
+  /* Pointer cursor */
+  cursor: pointer;
+  /* Smooth transitions */
+  transition: all 0.3s ease;
+  /* Space above button */
+  margin-top: 15px;
+  /* Uppercase text */
+  text-transform: uppercase;
+  /* Letter spacing */
+  letter-spacing: 1px;
+  /* Shadow */
+  box-shadow: 0 6px 20px rgba(43, 175, 182, 0.3);
+}
+
+/* SUBMIT BUTTON HOVER */
+.submit-btn:hover {
+  /* Darker gradient on hover */
+  background: linear-gradient(135deg, #1f7e86, #2bafb6);
+  /* Move button up */
+  transform: translateY(-3px);
+  /* Stronger shadow */
+  box-shadow: 0 10px 30px rgba(43, 175, 182, 0.5);
+}
+
+/* SUBMIT BUTTON ACTIVE (when clicked) */
+.submit-btn:active {
+  /* Move down when clicked */
+  transform: translateY(-1px);
+}
+
+/* ===========================================================
+   19. RESPONSIVE DESIGN: Mobile & Tablet
+   
+   PURPOSE: Adjust layout for smaller screens
+   
+   @media = "only apply these styles when..."
+   (max-width: 800px) = "...screen is 800px or smaller"
+   =========================================================== */
+
+@media (max-width: 800px) {
+  /* LAYOUT: Stack items vertically instead of horizontally */
+  .layout {
+    flex-direction: column;
+  }
+  
+  /* SIDEBAR: Full width on mobile */
+  .sidebar {
+    width: 100%;
+  }
+  
+  /* CONTENT: Reduce padding on mobile */
+  .content {
+    padding: 25px;
+  }
+  
+  /* BANNER CONTENT: Stack items vertically */
+  .banner-content {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 15px;
+  }
+  
+  /* CONTACT BUTTON: Align to left on mobile */
+  .contact-me-btn {
+    align-self: flex-start;
+  }
+  
+  /* MODAL: Responsive width */
+  .modal-content {
+    max-width: 90%;
+    padding: 30px 20px;
+  }
+  
+  /* SKILLS GRID: Single column on mobile */
+  .skills-grid {
+    grid-template-columns: 1fr;
+  }
+  
+  /* TOP BANNER: Reduce padding on mobile */
+  .top-banner {
+    padding: 20px 25px;
+  }
+  
+  /* TOP BANNER HEADING: Smaller on mobile */
+  .top-banner h1 {
+    font-size: 22px;
+  }
+  
+  /* SECTION HEADING: Smaller on mobile */
+  .section h2 {
+    font-size: 20px;
+  }
+  
+  /* CARDS: Smaller padding on mobile */
+  .card {
+    padding: 20px;
+  }
+}
